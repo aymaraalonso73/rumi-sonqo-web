@@ -5,20 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rumi Sonqo | Cultura Viva</title>
   <meta name="description" content="Rumi Sonqo Producciones: cultura viva, música, tradiciones, reseñas y aprendizaje." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <nav class="nav">
-    <div class="brand">Rumi Sonqo</div>
-    <div class="navlinks">
-      <a href="#inicio">Inicio</a>
-      <a href="#videos">Videos</a>
-      <a href="#reseñas">Reseñas</a>
-      <a href="#aprendizaje">Aprendizaje</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-  </nav>
+  <div class="brand">
+    <img src="img/logo2.png" alt="Rumi Sonqo Producciones" class="logo">
+  </div>
+
+  <div class="navlinks">
+  <a href="#inicio">Inicio</a>
+
+  <a href="#" data-panel="videos">Videos</a>
+  <a href="#" data-panel="reseñas">Reseñas</a>
+  <a href="#" data-panel="aprendizaje">Aprendizaje</a>
+  <a href="#" data-panel="letras">Letras</a>
+
+  <a href="#contacto">Contacto</a>
+</div>
+
+
+    <!-- Facebook -->
+    <a
+      href="https://www.facebook.com/RumiSonqoProducciones/"
+      target="_blank"
+      class="social-icon"
+      aria-label="Facebook Rumi Sonqo Producciones"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24h11.495v-9.294H9.691V11.01h3.13V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.763v2.312h3.587l-.467 3.696h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z"/>
+      </svg>
+    </a>
+
+    <!-- YouTube -->
+    <a
+      href="https://www.youtube.com/@rumisonqoproducciones"
+      target="_blank"
+      class="social-icon yt"
+      aria-label="YouTube Rumi Sonqo Producciones"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M23.498 6.186a2.999 2.999 0 0 0-2.112-2.122C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.386.519A2.999 2.999 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.999 2.999 0 0 0 2.112 2.122C4.495 20.455 12 20.455 12 20.455s7.505 0 9.386-.519a2.999 2.999 0 0 0 2.112-2.122C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- CONTENEDOR DE VENTANAS -->
+<div id="panelOverlay" class="panel-overlay hidden">
+  <div class="panel">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div id="panelContent"></div>
+  </div>
+</div>
 
   <header id="inicio" class="hero">
     <div class="hero__content">
@@ -45,51 +87,101 @@
           allowfullscreen>
         </iframe>
       </div>
-      <p class="muted">Cambia VIDEO_ID por el ID de tu video principal.</p>
+      
     </div>
   </header>
 
   <main class="wrap">
 
-    <section class="section" id="videos">
+    <section id="videos" class="section panel-section">
       <div class="section__head">
         <h2>Videos del canal</h2>
         <p class="muted">Contenido cultural directamente desde YouTube.</p>
       </div>
 
       <div class="controls">
-        <input id="q" class="input" placeholder="Buscar por título..." />
-        <button id="btnLoad" class="btn primary">Cargar últimos videos</button>
-      </div>
+  <button class="btn ghost" data-cat="all">Todos</button>
+  <button class="btn ghost" data-cat="huaylia">Huaylía</button>
+  <button class="btn ghost" data-cat="takanakuy">Takanakuy</button>
+  <button class="btn ghost" data-cat="carnavales">Carnavales</button>
+  <button class="btn ghost" data-cat="eventos">Eventos</button>
+</div>
+
+<div class="controls">
+  <input id="q" class="input" placeholder="Buscar por título..." />
+  <button id="btnLoad" class="btn primary">Cargar últimos videos</button>
+</div>
+
 
       <div id="videosGrid" class="grid"></div>
     </section>
 
-    <section class="section" id="reseñas">
-      <div class="section__head">
-        <h2>Reseñas culturales</h2>
-        <p class="muted">Contexto, historia y reflexión cultural.</p>
-      </div>
+    <section id="reseñas" class="section panel-section">
 
-      <div class="grid">
-        <article class="card">
-          <h3>Huaylía Chumbivilcana</h3>
-          <p class="muted">Origen, significado y presencia actual.</p>
-        </article>
+  <h2>Reseñas culturales</h2>
 
-        <article class="card">
-          <h3>Takanakuy</h3>
-          <p class="muted">Rito, comunidad y resolución simbólica del conflicto.</p>
-        </article>
+  <p class="section-intro">
+    Este espacio está dedicado a reflexiones, análisis y reseñas sobre
+    manifestaciones culturales del sur andino, especialmente de la provincia
+    de Chumbivilcas. No se trata solo de describir eventos, sino de comprender
+    su significado, su memoria y su vigencia en la actualidad.
+  </p>
 
-        <article class="card">
-          <h3>Música e identidad</h3>
-          <p class="muted">La música como memoria viva del pueblo.</p>
-        </article>
-      </div>
-    </section>
+  <div class="reviews">
+    <article class="review">
+      <h3>La Huaylía Chumbivilcana: canto, identidad y resistencia</h3>
+      <p>
+        La huaylía no es únicamente una expresión musical; es una forma de
+        transmisión de memoria colectiva. A través del canto, se narran
+        historias de la vida comunal, del trabajo, de la fiesta y también del
+        dolor. En Chumbivilcas, la huaylía cumple una función social clave:
+        reúne, emociona y refuerza la identidad cultural.
+      </p>
+      <p>
+        En los registros audiovisuales presentados en este canal, se aprecia
+        cómo la huaylía mantiene su esencia tradicional, pero dialoga con
+        nuevas generaciones que la reinterpretan sin perder el respeto por
+        su origen. Esto demuestra que la cultura no es estática, sino viva.
+      </p>
+    </article>
 
-    <section class="section" id="aprendizaje">
+    <article class="review">
+      <h3>Takanakuy: ritual, conflicto y cohesión social</h3>
+      <p>
+        El Takanakuy es uno de los rituales más conocidos de Chumbivilcas,
+        pero también uno de los más malinterpretados. Más allá de la lucha
+        física, el Takanakuy representa un mecanismo ancestral de resolución
+        de conflictos, donde el enfrentamiento simbólico permite restablecer
+        el equilibrio social dentro de la comunidad.
+      </p>
+      <p>
+        A través de los videos documentados, se evidencia que este ritual no
+        promueve la violencia, sino el cierre de disputas y la reafirmación
+        del respeto mutuo. La música, la vestimenta y la participación
+        colectiva son elementos fundamentales que rodean este acto ritual.
+      </p>
+    </article>
+
+    <article class="review">
+      <h3>Carnavales andinos: fiesta, territorio y continuidad cultural</h3>
+      <p>
+        Los carnavales en el mundo andino no se limitan a la celebración.
+        Son espacios donde se expresan relaciones con la tierra, el agua
+        y la comunidad. Cada danza, cada canto y cada juego tiene un
+        significado que conecta el presente con prácticas ancestrales.
+      </p>
+      <p>
+        Los registros audiovisuales permiten observar cómo los carnavales
+        siguen siendo una herramienta de cohesión social, donde niños,
+        jóvenes y adultos participan activamente, asegurando la continuidad
+        cultural y el fortalecimiento de la identidad local.
+      </p>
+    </article>
+  </div>
+</section>
+
+
+    <section id="aprendizaje" class="section panel-section">
       <div class="section__head">
         <h2>Aprendizaje</h2>
         <p class="muted">Guías, conceptos y tips culturales.</p>
@@ -113,6 +205,166 @@
       </div>
     </section>
 
+<section id="letras" class="section panel-section">
+  <div class="section__head">
+    <h2>Letras de música chumbivilcana</h2>
+    <p class="muted">Archivo cultural: letras y canto tradicional (con créditos).</p>
+  </div>
+
+  <div class="controls">
+    <input id="lyricsSearch" class="input" placeholder="Buscar palabra en letras (ej: minero, huayliya, kutichipuway)" />
+  </div>
+
+  <div class="lyrics-grid" id="lyricsGrid">
+
+    <!-- 1) MINERO SOY -->
+    <article class="lyrics-card" data-lyrics>
+      <button class="lyrics-head" type="button" data-toggle>
+        <div>
+          <h3>TRUDY BOZA ▷ Minero Soy (Letra/Lyrics)</h3>
+          <p class="muted small">Huaylía • Letra bilingüe (ES / QH)</p>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+
+      <div class="lyrics-actions">
+  <button class="btn ghost" data-copy="#ly-minero">Copiar letra</button>
+  <a
+    class="btn ghost"
+    target="_blank"
+    href="https://www.youtube.com/watch?v=3GLj9sSnuU0"
+  >
+    ▶ Ver canción en YouTube
+  </a>
+</div>
+
+        <div class="lyrics-meta muted small">
+          Créditos: Intérprete: Trudy Boza. Texto compartido con fines culturales/archivo.
+        </div>
+
+        <pre class="lyrics-text" id="ly-minero">Oscura noche de socavón,
+días y noches de angustia.
+Destinado estoy, minero soy.
+Entre coca y caña calmo mi dolor.
+Mañana me iré, no sé si volveré
+entre roquedales juego mi vida.
+Huyalia Huaylia…
+
+Ñuqaq suertiy tukukunqa,
+kayllapichus, maypichus.
+Mana imaypas kapuwanñachu,
+sunquchallayñas saqepusayki.
+Minero hina kawsakusaq,
+kawsaspari macharikusun 
+Huayliya huayliya.
+
+Oscura noche de socavón,
+días y noches de angustia.
+Destinado estoy, minero soy.
+Entre coca y caña calmo mi dolor.
+Mañana me iré, no sé si volveré
+entre roquedales juego mi vida.
+Huaylia huaylia…
+
+Ñuqaq suertiy tukukunqa,
+kayllapichus, maypichus.
+Mana imaypas kapuwanñachu,
+sunquchallayñas saqepusayki.
+Minero hina kawsakusaq,
+kawsaspari macharikusun 
+Huayliya huayliya.</pre>
+      </div>
+    </article>
+
+    <!-- 2) CANTO TRADICIONAL -->
+    <article class="lyrics-card" data-lyrics>
+      <button class="lyrics-head" type="button" data-toggle>
+        <div>
+          <h3>Canto Tradicional - TRUDY BOZA</h3>
+          <p class="muted small">Huaylía • Tradicional</p>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      
+      <div class="lyrics-body" data-body>
+        <div class="lyrics-actions">
+          <button class="btn ghost" data-copy="#ly-trad">Copiar letra</button>
+          <a class="btn ghost" target="_blank" href="https://www.youtube.com/results?search_query=Canto+Tradicional+Trudy+Boza">Buscar en YouTube</a>
+        </div>
+
+        <div class="lyrics-meta muted small">
+          Créditos: Intérprete: Trudy Boza. Texto compartido con fines culturales/archivo.
+        </div>
+
+        <pre class="lyrics-text" id="ly-trad">
+            Arquipataraq Limachataraq
+            Noqaqa puriramusaq
+            Arquipataraq limachataraq
+            Noqaqa puriramusaq
+
+            Chaymantaña kutiramuspa
+            Niwasqaykita qosayki
+            Chaymantaña vueltaramuspa
+            Niwasqaykita qosayki
+            Huayliya huayliya…
+
+            Kutichipuway kutichipuway
+            Primera palabrachayta
+            Kutichipuway kutichipuway
+            Primera palabrachayta
+
+            Bajo el peso de la balanza
+            Kutichipuway qosqayta
+            En la puerta de la justicia
+            Kutichipuway qosqayta
+
+            Huayliya huayliya…
+
+            Huerta huertantas maskamuyki 
+            Verbe verbenitay
+            Manapuniñas tariykichu
+            Verbe verbenitay
+            Verbe verbenitay
+            Huayliya huayliya…
+
+            Tarirusayki chay pachaka
+            Verbe verbenitay
+            Wasichaymansi apasayki
+            Verbe verbenitay
+            Verbe verbenitay
+
+            Huayliya huayliya…
+
+            Hakuchiy Belén pampata
+            Liso majeño
+            Hakuchi Conde pampata
+            Qara langosta
+            Sayaycha sayaycha pura 
+            Maskarinapaq 
+            Portecha portecha pura
+            Wakharunapaq 
+
+            Huayliya huayliya…
+
+            Saqmaspa wiqchuruqtintaq
+            Liso majeño
+            Haytaspa wiqchuruqtintaq 
+            Qara langosta
+            Cotejachay nispa ninki
+            Liso majeño
+            Wiqchupachay nispa ninki
+            Qara langosta
+
+            Huayliya huayliya…</pre>
+                </div>
+                </article>
+            
+
+
+  </div>
+</section>
+
+
     <section class="section" id="contacto">
       <div class="section__head">
         <h2>Contacto</h2>
@@ -126,6 +378,24 @@
         <button class="btn primary">Enviar</button>
       </div>
     </section>
+<section class="section panel-section" id="videos">
+  <div class="section__head">
+    <h2>Videos del canal</h2>
+    <p class="muted">Contenido cultural organizado por categorías.</p>
+  </div>
+
+  <!-- BOTONES DE CATEGORÍA -->
+  <div class="controls">
+    <button class="btn ghost" data-cat="all">Todos</button>
+    <button class="btn ghost" data-cat="huaylia">Huaylía</button>
+    <button class="btn ghost" data-cat="takanakuy">Takanakuy</button>
+    <button class="btn ghost" data-cat="carnavales">Carnavales</button>
+    <button class="btn ghost" data-cat="eventos">Eventos</button>
+  </div>
+
+  <!-- AQUÍ SE DIBUJAN LOS VIDEOS (CLAVE) -->
+  <div id="videosGrid" class="grid"></div>
+</section>
 
   </main>
 
