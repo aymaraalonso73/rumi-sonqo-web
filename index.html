@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rumi Sonqo | Cultura Viva</title>
+  <meta name="description" content="Rumi Sonqo Producciones: cultura viva, música, tradiciones, reseñas y aprendizaje." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="brand">Rumi Sonqo</div>
+    <div class="navlinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#videos">Videos</a>
+      <a href="#reseñas">Reseñas</a>
+      <a href="#aprendizaje">Aprendizaje</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero">
+    <div class="hero__content">
+      <p class="pill">🎶 Cultura viva • Chumbivilcas • Memoria</p>
+      <h1>Un espacio cultural para aprender, sentir y compartir</h1>
+      <p class="sub">
+        Videos, reseñas y aprendizaje desde la identidad andina y la cultura viva.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#videos">Ver videos</a>
+        <a class="btn ghost" href="#reseñas">Leer reseñas</a>
+      </div>
+    </div>
+
+    <div class="hero__card">
+      <h3>Video destacado</h3>
+      <div class="ratio">
+        <!-- REEMPLAZA SOLO ESTE ID POR TU VIDEO DESTACADO -->
+        <iframe
+          src="https://www.youtube.com/embed/bdz25KSVHvE"
+          title="Video destacado Rumi Sonqo"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="muted">Cambia VIDEO_ID por el ID de tu video principal.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="section" id="videos">
+      <div class="section__head">
+        <h2>Videos del canal</h2>
+        <p class="muted">Contenido cultural directamente desde YouTube.</p>
+      </div>
+
+      <div class="controls">
+        <input id="q" class="input" placeholder="Buscar por título..." />
+        <button id="btnLoad" class="btn primary">Cargar últimos videos</button>
+      </div>
+
+      <div id="videosGrid" class="grid"></div>
+    </section>
+
+    <section class="section" id="reseñas">
+      <div class="section__head">
+        <h2>Reseñas culturales</h2>
+        <p class="muted">Contexto, historia y reflexión cultural.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Huaylía Chumbivilcana</h3>
+          <p class="muted">Origen, significado y presencia actual.</p>
+        </article>
+
+        <article class="card">
+          <h3>Takanakuy</h3>
+          <p class="muted">Rito, comunidad y resolución simbólica del conflicto.</p>
+        </article>
+
+        <article class="card">
+          <h3>Música e identidad</h3>
+          <p class="muted">La música como memoria viva del pueblo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="aprendizaje">
+      <div class="section__head">
+        <h2>Aprendizaje</h2>
+        <p class="muted">Guías, conceptos y tips culturales.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Glosario</h3>
+          <ul class="list">
+            <li><strong>Huaylía:</strong> Danza y canto tradicional.</li>
+            <li><strong>Takanakuy:</strong> Ritual de confrontación simbólica.</li>
+            <li><strong>Ayllu:</strong> Comunidad andina.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Tip cultural</h3>
+          <button id="btnTip" class="btn ghost">Dame un tip</button>
+          <p id="tip" class="tip">—</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="section__head">
+        <h2>Contacto</h2>
+        <p class="muted">Colaboraciones, eventos y difusión cultural.</p>
+      </div>
+
+      <div class="card">
+        <input class="input" placeholder="Nombre" />
+        <input class="input" placeholder="Correo" />
+        <textarea class="input" rows="4" placeholder="Mensaje"></textarea>
+        <button class="btn primary">Enviar</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 • Rumi Sonqo Producciones • Cultura Viva</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
